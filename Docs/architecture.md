@@ -8,7 +8,7 @@
           and limited visibility of daily operations.
 
     ----> Uniqueness: SupplyHub integrates inventory, procurement, supplier, and sales management into 
-          one centralized platform with role-based access control.
+          one centralized platform.
 
     ----> Solution: We provide a streamlined system that enables businesses to monitor stock, manage suppliers, 
           approve purchases, and track customer orders efficiently.
@@ -18,10 +18,10 @@
                     -------------------------
         1. Main dashboard for business statistics
         2. Admin dashboard for creating and viewing employees
-        3. operations manager for managing inventory (create a product, edit product in the db)
-        4. procurement manager to manage supplies (create a supplier, create a supply order)
-        5. sales manager to manage customer sales (create a customer, create an order)
-        6. finance manager dasboard to handle invoices and payments
+        3. operations dashboard for managing inventory (create a product, edit product in the db)
+        4. procurement dashboard to manage supplies (create a supplier, create a supply order)
+        5. sales dashboard to manage customer sales (create a customer, create an order)
+        6. finance dashboard dasboard to handle invoices and payments
         7. audit logs and reports dashboard
 
 
@@ -42,18 +42,18 @@
             a. employees 
                 ---> Employees Table
 
-            b. operations_manager  
+            b. operations  
                 ----> inventory table
 
-            c. procurement_manager  
+            c. procurement  
                 ----> suppliers table
                 ----> suppliers orders table
 
-            d. sales_manager 
+            d. sales 
                 ----> customers table
                 ----> customer orders table
 
-            e. finance_manager 
+            e. finance 
                 ----> invoices table
                 ----> payments table
 
@@ -68,25 +68,25 @@
                 ---> get employees
                 ---> login employee
 
-            b. warehouse_manager
+            b. warehouse
                 ---> get inventory
                 ---> get total value/ low stock & total 
                 ---> post a product
                 ---> patch a product
 
-            c. procurement_manager
+            c. procurement
                 ---> get suppliers
                 ---> post a supplier
                 ---> post a supply order
                 ---> get orders
 
-            d. sales_manager
+            d. sales
                 ---> post a customer
                 ---> get customers
                 ---> post a customer order
                 ---> get all orders
 
-            e. finance_manager
+            e. finance
                 ---> get sales orders & return their total
                 ---> get supply orders & return their total
                 ---> create a payment (post)
