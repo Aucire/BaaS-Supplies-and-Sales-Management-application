@@ -1,19 +1,19 @@
 import time
 
-from flask import Flask, request, g
+from flask import Flask, request, g, jsonify
 from sqlalchemy import text
 from config import Config
 from extensions import db, migrate, bcrypt, jwt
 
 
 # Import models to register SQLAlchemy metadata
-from models import _
+from models import User, PasswordResetToken
 
 # Import blueprints
-from controllers import _
+from controllers.auth import auth_bp
 
 # Import error handlers
-from errors.handler import register_error_handlers
+from errors.errorhandler import register_error_handlers
 
 
 app = Flask(__name__)
@@ -28,7 +28,7 @@ jwt.init_app(app)
 
 
 # Register blueprints
-app.register_blueprint()
+app.register_blueprint(auth_bp)
 
 
 
@@ -55,11 +55,26 @@ def add_cors_headers(response):
     if origin and origin in app.config["CORS_ORIGINS"]:
         response.headers["Access-Control-Allow-Origin"] = origin
         response.headers["Access-Control-Allow-Headers"] = ("Content-Type, Authorization")
-        response.headers["Access-Control-Allow-Methods"] = ("GET, POST, PATCH, DELETE, OPTIONS")
+        response.headers["Access-Control-Allow-Methods"] = ("GET, POST, PUT, PATCH, DELETE, OPTIONS")
         response.headers["Access-Control-Max-Age"] = "600"
         response.headers["Vary"] = "Origin"
     return response
 
+@app.before_request
+def handle_cors_preflight():
+    if request.method == "OPTIONS":
+        origin = request.headers.get("Origin")
+        if origin and origin in app.config["CORS_ORIGINS"]:
+            response = jsonify({"status": "ok"})
+            response.headers["Access-Control-Allow-Origin"] = origin
+            response.headers["Vary"] = "Origin"
+            response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+            response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+            response.headers["Access-Control-Max-Age"] = "600"
+            response.headers["Access-Control-Allow-Credentials"] = "true"
+            return response, 200
+
+        
 # Health check
 @app.get("/health")
 def health_check():
