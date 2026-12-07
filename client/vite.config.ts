@@ -8,4 +8,8 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server:{
+    open: true,
+    port: 3005,
+  },
 })

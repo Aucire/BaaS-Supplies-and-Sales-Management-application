@@ -6,7 +6,7 @@ from config import Config
 from extensions import db, migrate, bcrypt, jwt
 
 
-# Import models to register SQLAlchemy metadata
+# Import models
 from models import User, PasswordResetToken
 
 # Import blueprints

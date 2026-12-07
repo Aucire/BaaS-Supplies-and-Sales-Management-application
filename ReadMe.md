@@ -154,7 +154,7 @@ supplyhub/
 │   ├── .env.example
 │   ├── package.json
 │   └── src/
-│       ├── API/
+│       ├── services/
 │       │   ├── client.js            # base HTTP client (base URL, token, 401 handling)
 │       │   ├── auth.js
 │       │   ├── inventory.js
@@ -162,21 +162,21 @@ supplyhub/
 │       │   ├── sales.js
 │       │   ├── finance.js
 │       │   └── audit&reports.js
-│       ├── ROUTES/
-│       │   ├── main dashboard
-│       │   ├── login page (2-factor auth)
+│       ├── features/
+│       │   ├── dashboard
+│       │   ├── login(2-factor auth)
 │       │   ├── inventory
 │       │   ├── supplies
 │       │   ├── sales
 │       │   ├── finance
-│       │   ├── audit logs and reports
+│       │   ├── audit_logs and reports
 │       │   └── about
 │       └── components/
 └── server/                          # Flask backend
     ├── .env
     ├── .env.example
-    ├── app.py                       # app factory (create_app)
-    ├── wsgi.py                      # production entry point
+    ├── app.py                       # app to launch flask
+    ├── seed.py                      # seed database
     ├── config.py                    # environment-driven configuration
     ├── extensions.py                # db, migrate, bcrypt, jwt
     ├── requirements.txt
