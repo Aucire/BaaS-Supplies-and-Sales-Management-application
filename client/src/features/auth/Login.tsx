@@ -1,9 +1,14 @@
 import { useState } from 'react'
-import { login } from '../../api/auth'
 import { getErrorMessage } from '../../utils/ApiErrorMessage'
+import { useAuthStore } from '../../store/useStore'
+import { useNavigate, Navigate } from 'react-router-dom'
 
 
-export const Login = ({ onSuccess }: any) => {
+export const Login = () => {
+  const login = useAuthStore((s) => s.login)
+  const user = useAuthStore((s) => s.user);
+  const navigate = useNavigate()
+
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
   const [loading, setLoading] = useState(false)
@@ -13,21 +18,21 @@ export const Login = ({ onSuccess }: any) => {
     e.preventDefault()
     setLoading(true)
     setError("")
+
     const body = {
-      username : username.trim().toLowerCase(),
+      username : username.trim(),
       password : password
     }
 
     try{
-      const {data} = await login(body)
-      localStorage.setItem("token", data.access_token)
-      onSuccess?.(data)
+      await login(body)
+      navigate("/dashboard", { replace: true });
     }
     catch(err){ setError(getErrorMessage(err));}
     finally{ setLoading(false);}    
   }
 
-
+  if (user) return <Navigate to="/dashboard" replace />;
   return (
     <>
       <form onSubmit={handleSubmit}>
