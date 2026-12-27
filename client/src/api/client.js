@@ -5,7 +5,7 @@ const client = axios.create({
     timeout: 15000,                         
 });
 
-const PUBLIC_PATHS = ["/auth/login", "/auth/forgot-password", "/auth/reset-password"];
+const PUBLIC_PATHS = ["/auth/login","/auth/register", "/auth/forgot-password", "/auth/reset-password"];
 
 // Attaching the JWT to every outgoing request
 client.interceptors.request.use((config) => {
@@ -23,9 +23,13 @@ client.interceptors.response.use(response => response, error => {
     if (status === 401 && !isPublic) {
         localStorage.removeItem("token")
         if (window.location.pathname !== "/login") window.location.assign("/login");
+        if (!error.config?.skipAuthRedirect && window.location.pathname !== "/login") {
+            window.location.assign("/login");
+        }
     }
 
     return Promise.reject(error);  
 });
+
 
 export default client;

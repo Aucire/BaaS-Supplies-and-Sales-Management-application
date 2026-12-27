@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { register } from '../../api/auth'
 import { getErrorMessage } from '../../utils/ApiErrorMessage'
+import { useAuthStore } from '../../store/useStore';
+import { useNavigate } from 'react-router-dom';
+import type { ChangeEvent, FormEvent } from 'react'
 
 const EmptyForm = {
     fullName:"",
-    username: "",
+    username:"",
     email:"",
     password:"",
     confirmPassword:""
@@ -13,18 +15,18 @@ const EmptyForm = {
 type RegisterProps = {onCreated?: (user: { id: number; username: string }) => void};
 
 export const Register = ({onCreated} : RegisterProps) => {
+  const register = useAuthStore((s) => s.register)
+  const navigate = useNavigate()
 
   const [formData, setformData] = useState(EmptyForm)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
-  const [success, setSuccess] = useState("")
 
-  const handleFormChange = (e: any) => setformData({...formData, [e.target.name]: e.target.value })
+  const handleFormChange = (e: ChangeEvent<HTMLInputElement>) => setformData({...formData, [e.target.name]: e.target.value })
 
 
-  const handleSubmit = async(e: any) => {
+  const handleSubmit = async(e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setLoading(true)
     setError("")
 
     if (formData.password !== formData.confirmPassword) {
@@ -32,19 +34,16 @@ export const Register = ({onCreated} : RegisterProps) => {
       return;
     }
 
-    const body = {
-      full_name:formData.fullName,
-      username: formData.username,
-      email: formData.email,
-      password: formData.password
-    }
-
+    setLoading(true)
     try{
-      const { data } = await register(body)
-      setSuccess(`Account for ${data.username} created successfully`)
-      setformData(EmptyForm)
+      const { data } = await register({
+        full_name:formData.fullName,
+        username: formData.username,
+        email: formData.email,
+        password: formData.password
+      })
       onCreated?.(data)
-
+      navigate("/login", { replace: true });
     }
     catch(err) { setError(getErrorMessage(err)); }
     finally{ setLoading(false); }
@@ -53,7 +52,7 @@ export const Register = ({onCreated} : RegisterProps) => {
 
   return (
     <>
-      <form action="submit" onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit}>
         <input name="fullName" type="text"  value={formData.fullName} placeholder='Enter your full name' onChange={handleFormChange} required/>
         <input name='username' type='text' value={formData.username} placeholder='Enter your username' onChange={handleFormChange} required/>
         <input name="email" type="email" value={formData.email} placeholder='Enter your email' onChange={handleFormChange} required/>
@@ -61,7 +60,6 @@ export const Register = ({onCreated} : RegisterProps) => {
         <input name='confirmPassword' type="password" value={formData.confirmPassword} placeholder='Confirm password' onChange={handleFormChange} required maxLength={72} minLength={8}/>
 
         {error && <p role="alert">{error}</p>}
-        {success && <p>{success}</p>}
 
         <button type='submit' disabled={loading}>
           {loading? "Loading...": "Sign Up"}
